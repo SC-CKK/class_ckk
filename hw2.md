@@ -17,7 +17,8 @@
 
 ## 2. PERT/CPM 圖
 
-```flowchart LR
+```mermaid
+flowchart LR
     T1["1. 研擬計畫 (1天)"] --> T2["2. 任務分配 (4天)"]
     T1 --> T3["3. 取得硬體 (17天)"]
     T2 --> T4["4. 程式開發 (70天)"]
@@ -26,16 +27,16 @@
     T5 --> T7["7. 撰寫使用手冊 (25天)"]
     T5 --> T8["8. 轉換檔案 (20天)"]
 
-    %% 補上任務 9~11 的連線範例：
-    %% T6 --> T9["9. 任務名稱 (X天)"]
 
     %% 標記關鍵路徑樣式（紅色粗框）
     style T1 stroke:#ff0000,stroke-width:3px
     style T2 stroke:#ff0000,stroke-width:3px
     style T4 stroke:#ff0000,stroke-width:3px
     style T6 stroke:#ff0000,stroke-width:3px
+```
+## 3. 甘特圖 (Gantt Chart)
 
-
+```mermaid
 gantt
     title 圖 3-27 專案甘特圖
     dateFormat  YYYY-MM-DD
@@ -50,4 +51,7 @@ gantt
     6. 程式測試       :crit, t6, after t4, 30d
     7. 撰寫使用手冊   :t7, after t5, 25d
     8. 轉換檔案       :t8, after t5, 20d
-    %% 補上任務 9~11（若有多個前置任務，寫法為 after t6 t7）
+```
+
+## 4. 關鍵路徑 (Critical Path)
+* **目前路徑（任務 1～8）**：`1 → 2 → 4 → 6`（累計 105 天）
